@@ -93,30 +93,39 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   :root{ --head:72px; }
 }
 
-/* 히어로 */
-.hero{ padding:clamp(28px,5vw,72px) 0 clamp(56px,7vw,96px); background:linear-gradient(180deg, var(--mint) 0%, var(--paper) 78%); }
-.hero-grid{ display:grid; gap:28px; align-items:center; }
-.hero-photo img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:var(--r); }
-.hero h1{ margin-top:14px; font-size:clamp(2.2rem,6vw,3.4rem); font-weight:700; line-height:1.2; color:var(--ink); letter-spacing:-.01em; }
-.hero .h1-en{ margin-top:6px; font-family:var(--en); font-size:clamp(.95rem,2.4vw,1.3rem); letter-spacing:.32em; color:var(--mute); }
-.hero .lead{ margin-top:16px; font-size:1.06rem; color:var(--body); }
-.first{ margin-top:26px; padding:20px 22px; border:1px solid var(--line2); border-radius:var(--r); background:var(--paper); }
+/* 히어로 — 매장 사진을 배경으로 + 흰 그라데이션 · PC는 오른쪽 글(왼쪽 로고 벽 보이게) · 모바일은 사진 위 → 아래로 번지는 흰색 위에 글 */
+.hero{ position:relative; overflow:hidden; background:var(--paper); }
+.hero picture{ display:block; position:relative; }
+.hero picture img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:30% 20%; }
+.hero picture::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, #FFFFFF 0%, rgba(255,255,255,.7) 22%, rgba(255,255,255,0) 55%); }
+.hero-in{ position:relative; z-index:1; margin-top:-36px; padding-bottom:clamp(48px,8vw,72px); }
+.hero h1{ margin-top:12px; font-size:clamp(2.1rem,6vw,3.4rem); font-weight:700; line-height:1.2; color:var(--ink); letter-spacing:-.01em; }
+.hero .h1-en{ margin-top:4px; font-family:var(--en); font-size:clamp(.95rem,2.4vw,1.3rem); letter-spacing:.32em; color:var(--mute); }
+.hero .lead{ margin-top:12px; font-size:1.02rem; color:var(--body); }
+.hero .btns{ margin-top:18px; }
+.first{ margin-top:16px; padding:16px 20px; border:1px solid var(--line2); border-radius:var(--r); background:rgba(255,255,255,.94); }
 .first .tag{ display:inline-block; padding:2px 10px; border-radius:999px; background:var(--mint); font-size:.85rem; font-weight:600; color:var(--sage); }
-.first .row{ margin-top:10px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; }
+.first .row{ margin-top:8px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; }
 .first .name{ font-size:1.05rem; font-weight:600; color:var(--ink); }
 .first .price{ font-size:clamp(1.7rem,4vw,2.1rem); font-weight:700; color:var(--sage); font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
-.hero .btns{ margin-top:18px; }
-@media (max-width:899.98px){ .hero-photo img{ aspect-ratio:4/3; } }
-@media (min-width:900px){ .hero-grid{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:56px; } }
-@media (max-width:599.98px){
-  .hero{ padding-top:20px; }
+@media (max-width:399.98px){
+  .hero picture img{ aspect-ratio:2/1; }
+  .hero .eyebrow{ font-size:.72rem; letter-spacing:.16em; }
   .hero h1{ margin-top:8px; }
-  .hero .lead{ margin-top:10px; font-size:1rem; }
-  .first{ margin-top:16px; padding:14px 16px; }
-  .first .row{ margin-top:6px; }
-  .hero .btns{ margin-top:14px; flex-wrap:nowrap; }
+  .hero .lead{ margin-top:8px; font-size:.98rem; }
+  .hero .btns{ margin-top:14px; }
+}
+@media (max-width:599.98px){
+  .hero .btns{ flex-wrap:nowrap; }
   .hero .btns .btn{ flex:1 1 0; min-width:0; padding:0 12px; }
-  .hero-photo img{ aspect-ratio:16/10; }
+}
+@media (min-width:900px){
+  .hero{ min-height:min(calc(100svh - var(--head)), 820px); display:flex; align-items:center; background:var(--mint); }
+  .hero picture{ position:absolute; inset:0; }
+  .hero picture img{ height:100%; aspect-ratio:auto; object-position:20% 40%; }
+  .hero picture::after{ background:linear-gradient(270deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.9) 38%, rgba(255,255,255,.4) 56%, rgba(255,255,255,0) 72%); }
+  .hero-in{ margin-top:0; width:100%; padding:clamp(56px,7vw,96px) var(--gut); }
+  .hero-copy{ max-width:540px; margin-left:auto; }
 }
 
 /* 섹션 */
@@ -232,22 +241,25 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <picture>
+      <source media="(max-width:899.98px)" srcset="yj-hero.webp" width="1000" height="1000" />
+      <img src="yj-hero-w.webp" width="1440" height="900" alt="YJ skincare 로고가 걸린 흰 벽과 연두색 커튼, 제품 진열대가 있는 매장 안" fetchpriority="high" />
+    </picture>
+    <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow" lang="en">Ulsan · Problem skin care</p>
         <h1 id="hero-title">유진스킨케어</h1>
         <p class="h1-en" lang="en">YJ skincare</p>
         <p class="lead">안전하고 체계적인 피부 관리를 지향하는<br />문제성 피부 전문샵 유진스킨케어입니다.</p>
-        <div class="first">
-          <span class="tag">첫방문 맞춤관리 압출포함</span>
-          <div class="row"><span class="name">첫방문55%적용 · 얼굴 맞춤관리 1회</span><span class="price">77,000원</span></div>
-        </div>
         <div class="btns">
           <a class="btn main" href="https://pcmap.place.naver.com/place/1036763848/ticket?entry=ple" target="_blank" rel="noopener">N예약 바로가기</a>
           <a class="btn" href="https://open.kakao.com/o/s0CUs3De" target="_blank" rel="noopener">카톡 바로가기</a>
         </div>
+        <div class="first">
+          <span class="tag">첫방문 맞춤관리 압출포함</span>
+          <div class="row"><span class="name">첫방문55%적용 · 얼굴 맞춤관리 1회</span><span class="price">77,000원</span></div>
+        </div>
       </div>
-      <figure class="hero-photo"><img src="yj-hero.webp" width="1000" height="1000" alt="YJ skincare 로고가 걸린 흰 벽과 연두색 커튼, 제품 진열대가 있는 매장 안" fetchpriority="high" /></figure>
     </div>
   </section>
 
